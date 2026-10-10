@@ -104,6 +104,36 @@ code, pre, .highlight {
   font-weight: 600;
 }
 
+.publications-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.publication-item {
+  background: var(--hz-card);
+  border: 1px solid var(--hz-border);
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(19, 41, 80, 0.06);
+  padding: 1rem 1.1rem;
+}
+
+.publication-item h2 {
+  font-size: 1.32rem;
+  line-height: 1.3;
+  margin: 0 0 0.55rem;
+}
+
+.publication-item p {
+  color: var(--hz-muted);
+  margin: 0.35rem 0;
+}
+
+.publication-item .publication-status {
+  color: var(--hz-accent);
+  font-weight: 600;
+}
+
 /* Blog Post Styles (single page + archive cards) */
 .layout--single .page__title {
   font-size: clamp(1.9rem, 4.6vw, 2.7rem);

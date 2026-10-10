@@ -5,32 +5,18 @@ permalink: /publications/
 author_profile: true
 ---
 
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
+<p>See also my <a href="{{ site.author.googlescholar }}">Google Scholar profile</a>.</p>
 
-{% include base_path %}
+<div class="publications-list">
+  <article class="publication-item">
+    <h2><a href="https://arxiv.org/abs/2610.11186">Improved E-Value Thresholds with Applications to Multiple and Sequential Testing</a></h2>
+    <p>Jiayi Shen, Houzhen Liu, Qirun Zeng, Manhin Poon, Weiqi Yang, Qixin Zhang, Weiwei Zhuang</p>
+    <p class="publication-status">Under review</p>
+  </article>
 
-<!-- New style rendering if publication categories are defined -->
-{% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
-  {% endfor %}
-{% endif %}
-
-
-
+  <article class="publication-item">
+    <h2><a href="https://arxiv.org/abs/2610.09340">Benign Overfitting under Heterogeneous Input Fusion</a></h2>
+    <p>Houzhen Liu, Xiaobo Xia</p>
+    <p class="publication-status">Under review</p>
+  </article>
+</div>
