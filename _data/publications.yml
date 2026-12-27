@@ -36,6 +36,8 @@ preprints:
       - label: "arXiv"
         paper: true
       - label: "Preprint"
+      - label: "Code"
+        url: "https://github.com/houzhenliu/e-LC"
 
   - id: "benign-overfitting-heterogeneous-fusion"
     url: "https://arxiv.org/abs/2610.09340"
