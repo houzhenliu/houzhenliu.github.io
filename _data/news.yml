@@ -1,7 +1,7 @@
 # Newest first. Shared by the homepage preview and /news/.
 - date: "2026.12"
-  text: "Our paper *Contrast-of-Contrasts: On the Second Order of Diffusion and Bridge Guidance* was accepted to **ICLR 2027**. [OpenReview][paper:contrast-of-contrasts]"
-  home_text: "Our paper *Contrast-of-Contrasts: On the Second Order of Diffusion and Bridge Guidance* was accepted to **ICLR 2027**."
+  text: "Our paper [**Contrast-of-Contrasts: On the Second Order of Diffusion and Bridge Guidance**][paper:contrast-of-contrasts] was accepted to **ICLR 2027**."
+  home_text: "Our paper [Contrast-of-Contrasts][paper:contrast-of-contrasts] was accepted to **ICLR 2027**."
 - date: "2026.03"
   text: "Started as a **Teaching Assistant** for Fundamentals of Algorithms (Instructor: Xue Chen) at USTC."
 - date: "2025"

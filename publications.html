@@ -17,7 +17,7 @@ description: "Research publications by Houzhen Liu."
       <section class="publication-group" aria-labelledby="conference-heading">
         <h2 id="conference-heading">Conference Proceedings</h2>
         {% for paper in site.data.publications.conference %}
-          {% include publication.html paper=paper extended=true %}
+          {% include publication.html paper=paper %}
         {% endfor %}
       </section>
     {% endif %}
@@ -26,7 +26,7 @@ description: "Research publications by Houzhen Liu."
       <section class="publication-group" aria-labelledby="journal-heading">
         <h2 id="journal-heading">Journal Articles</h2>
         {% for paper in site.data.publications.journal %}
-          {% include publication.html paper=paper extended=true %}
+          {% include publication.html paper=paper %}
         {% endfor %}
       </section>
     {% endif %}
@@ -35,7 +35,7 @@ description: "Research publications by Houzhen Liu."
       <section class="publication-group" aria-labelledby="preprints-heading">
         <h2 id="preprints-heading">Preprints</h2>
         {% for paper in site.data.publications.preprints %}
-          {% include publication.html paper=paper extended=true %}
+          {% include publication.html paper=paper %}
         {% endfor %}
       </section>
     {% endif %}
