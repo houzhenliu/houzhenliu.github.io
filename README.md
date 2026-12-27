@@ -22,7 +22,7 @@ Then open `http://127.0.0.1:4000`.
 | Projects | `_data/projects.yml` |
 | Full CV (education, experience, skills, awards) | `cv.html` |
 | Navigation items & site URL | `_config.yml` |
-| Portrait photo | `images/profile.png` (replace with a 1:1 photo) |
+| Portrait photo | `images/profile.jpg` (1:1, replace with your own photo) |
 
 The homepage renders `index.md` body inside `_layouts/home.html`, which uses `_includes/profile.html`, `_includes/publication.html`, and `_includes/news.html`. All pages share `_layouts/default.html` and `assets/css/main.css`.
 
