@@ -31,11 +31,10 @@ preprints:
       - name: "Weiqi Yang"
       - name: "Qixin Zhang"
       - name: "Weiwei Zhuang"
-    venue: "Under review · arXiv:2610.11186"
+    venue: "Under review"
     links:
-      - label: "arXiv"
-        paper: true
       - label: "Preprint"
+        paper: true
       - label: "Code"
         url: "https://github.com/houzhenliu/e-LC"
 
@@ -46,8 +45,7 @@ preprints:
       - name: "Houzhen Liu"
         me: true
       - name: "Xiaobo Xia"
-    venue: "Under review · arXiv:2610.09340"
+    venue: "Under review"
     links:
-      - label: "arXiv"
-        paper: true
       - label: "Preprint"
+        paper: true
