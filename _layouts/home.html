@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+<section class="home-intro" aria-labelledby="profile-heading">
+  <div class="home-intro__identity">
+    {% include portrait.html %}
+    <div>
+      <h1 id="profile-heading">{{ site.data.profile.name }}</h1>
+      <p class="home-intro__role">{{ site.data.profile.role }} at {{ site.data.profile.affiliation }}</p>
+    </div>
+  </div>
+  <div class="home-intro__bio prose">
+    {{ content }}
+  </div>
+</section>
+
+<section class="page-section" aria-labelledby="selected-publications-heading">
+  {% include section-heading.html title="Selected Publications" %}
+
+  <div class="publication-sequence">
+    {% assign all_publications = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
+    {% for publication_id in page.selected_publications %}
+      {% assign paper = all_publications | where: "id", publication_id | first %}
+      {% if paper %}{% include publication.html paper=paper compact=true %}{% endif %}
+    {% endfor %}
+  </div>
+
+  <p class="section-action"><a href="{{ '/publications/' | relative_url }}">View all publications <span aria-hidden="true">→</span></a></p>
+</section>
+
+{% include news.html variant="compact" %}
+
+<section class="page-section" aria-labelledby="service-heading">
+  {% include section-heading.html title="Service" %}
+  <div class="service-groups">
+    {% for group in page.service %}
+    <section aria-labelledby="service-group-{{ forloop.index }}-heading">
+      <h3 id="service-group-{{ forloop.index }}-heading">{{ group.title }}</h3>
+      <dl class="service-list">
+        {% for item in group.items %}
+          <div>
+            <dt>{{ item.year | escape }}</dt>
+            <dd>{{ item.text | escape }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endfor %}
+  </div>
+</section>

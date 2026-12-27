@@ -1,0 +1,33 @@
+---
+layout: default
+title: "Projects"
+nav: "Projects"
+permalink: /projects/
+description: "Selected projects by Houzhen Liu."
+---
+
+<section class="page-section page-section--first">
+  {% include section-heading.html level=1 title="Projects" %}
+
+  <div class="projects--tools">
+    {% for project in site.data.projects %}
+      <article class="project">
+        <span class="project__icon project__icon--label" aria-hidden="true">{{ project.mark }}</span>
+        <div class="project__heading">
+          <h3>{{ project.title }}</h3>
+          <span>{{ project.category }}</span>
+        </div>
+        <p class="project__summary">{{ project.summary }}</p>
+        {% if project.links and project.links != empty %}
+          <div class="project__links">
+            {% for link in project.links %}
+              <a class="tag" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+
+  <p class="section-action"><a href="{{ '/cv/' | relative_url }}">More details in my CV <span aria-hidden="true">→</span></a></p>
+</section>

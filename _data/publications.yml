@@ -1,0 +1,52 @@
+# Paper URLs are defined once here; badges with paper: true reuse the URL above.
+conference:
+  - id: "contrast-of-contrasts"
+    url: "https://openreview.net/forum?id=qambg0oh7u"
+    title: "Contrast-of-Contrasts: On the Second Order of Diffusion and Bridge Guidance"
+    authors:
+      - name: "Zehua Chen"
+      - name: "Houzhen Liu"
+        me: true
+      - name: "Binjie Yuan"
+      - name: "Andong Wang"
+      - name: "Yucheng Yang"
+      - name: "Huayu Chen"
+      - name: "Jun S. Liu"
+      - name: "Jun Zhu"
+    venue: "ICLR 2027 (Accepted)"
+    links:
+      - label: "OpenReview"
+        paper: true
+    abstract: "Diffusion and bridge models are developed to capture a complex data distribution from known prior, while learning errors and potential mismatch between training and desired target distribution limit their generation quality. Recent guidance methods address this issue by extrapolating a primary denoiser away from a reference one with quality differences at each sampling step, while a single reference contrast provides only a first-order estimate of the desired sampling direction and may leave residual bias, leading to sub-optimal performance. Here, we introduce Contrast-of-Contrasts Guidance (C²G), a general second-order framework that extends existing guidance with multi-level reference predictions along its underlying degradation trajectories. By contrasting adjacent reference differences, C²G captures the variation of the first-order steering direction along the degradation trajectory, aiming to recover the residual guidance signals missed by single-level guidance. Moreover, we introduce ProjC²G, which can inherit the tuned first-order guidance scale while decomposing and dynamically modulating the second-order correction along the directions parallel and orthogonal to the first-order guidance, exploiting their complementary effects throughout sampling. Extensive experiments show that C²G improves the primary metrics of classifier-free guidance, auto-guidance, self-guidance, and prior guidance across diffusion and bridge models for image generation, image-to-image translation, and image-to-video generation. Complete implementation will be publicly released."
+journal: []
+preprints:
+  - id: "e-value-thresholds"
+    url: "https://arxiv.org/abs/2610.11186"
+    title: "Improved E-Value Thresholds with Applications to Multiple and Sequential Testing"
+    authors:
+      - name: "Jiayi Shen"
+      - name: "Houzhen Liu"
+        me: true
+      - name: "Qirun Zeng"
+      - name: "Manhin Poon"
+      - name: "Weiqi Yang"
+      - name: "Qixin Zhang"
+      - name: "Weiwei Zhuang"
+    venue: "Under review · arXiv:2610.11186"
+    links:
+      - label: "arXiv"
+        paper: true
+      - label: "Preprint"
+
+  - id: "benign-overfitting-heterogeneous-fusion"
+    url: "https://arxiv.org/abs/2610.09340"
+    title: "Benign Overfitting under Heterogeneous Input Fusion"
+    authors:
+      - name: "Houzhen Liu"
+        me: true
+      - name: "Xiaobo Xia"
+    venue: "Under review · arXiv:2610.09340"
+    links:
+      - label: "arXiv"
+        paper: true
+      - label: "Preprint"

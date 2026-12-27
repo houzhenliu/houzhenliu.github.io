@@ -1,0 +1,56 @@
+{% assign profile = site.data.profile %}
+<div class="profile">
+  {% include portrait.html %}
+
+  <div class="profile__identity">
+    <span class="profile__fact-icon" aria-hidden="true">{% include icon.html name="institution" %}</span>
+    <div>
+      <p class="profile__affiliation">{{ profile.affiliation }}</p>
+      <p class="profile__role">{{ profile.role }}</p>
+    </div>
+  </div>
+
+  <div class="profile__groups">
+    {% assign profile_groups = 'Contact,Profiles' | split: ',' %}
+    {% for group in profile_groups %}
+    {% if forloop.first %}
+      {% assign group_links = profile.links | where: 'icon', 'email' %}
+    {% else %}
+      {% assign group_links = profile.links | where_exp: 'link', "link.icon != 'email'" %}
+    {% endif %}
+    <section class="profile__group" aria-labelledby="profile-group-{{ forloop.index }}">
+      <h2 class="profile__group-title" id="profile-group-{{ forloop.index }}">{{ group | escape }}</h2>
+      <ul class="profile__links">
+        {% for link in group_links %}
+          {% if link.url %}
+            {% if link.url contains '://' or link.url contains 'mailto:' %}
+              {% assign link_url = link.url %}
+            {% else %}
+              {% assign link_url = link.url | relative_url %}
+            {% endif %}
+            <li>
+              <a href="{{ link_url | escape }}"{% if link_url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                <span class="profile__link-icon" aria-hidden="true">{% include icon.html name=link.icon %}</span>
+                <span>{{ link.label }}</span>
+              </a>
+            </li>
+          {% else %}
+            {% assign link_url = profile.email | prepend: 'mailto:' %}
+            <li class="profile__email" data-email-contact>
+              <button class="profile__email-copy" type="button" data-copy-email="{{ profile.email | escape }}" title="Copy {{ profile.email | escape }}" aria-label="Copy email address {{ profile.email | escape }}" hidden>
+                <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="email" %}</span>
+                <span>Copy email</span>
+              </button>
+              <a class="profile__email-fallback" href="{{ link_url | escape }}" title="Write to {{ profile.email | escape }}" aria-label="Write an email to {{ profile.email | escape }}">
+                <span class="profile__link-icon" aria-hidden="true">{% include icon.html name="email" %}</span>
+                <span>{{ link.label }}</span>
+              </a>
+              <p class="profile__email-status" role="status" aria-live="polite"></p>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,43 @@
+---
+layout: default
+title: "Publications"
+nav: "Publications"
+permalink: /publications/
+description: "Research publications by Houzhen Liu."
+---
+
+<section class="page-section page-section--first">
+  {% include section-heading.html level=1 title="Publications" %}
+
+  {% assign scholar = site.data.profile.links | where: "icon", "google-scholar" | first %}
+  <p class="prose">See also my <a href="{{ scholar.url }}">Google Scholar profile</a>.</p>
+
+  <div class="publication-sequence publication-sequence--full">
+    {% if site.data.publications.conference and site.data.publications.conference != empty %}
+      <section class="publication-group" aria-labelledby="conference-heading">
+        <h2 id="conference-heading">Conference Proceedings</h2>
+        {% for paper in site.data.publications.conference %}
+          {% include publication.html paper=paper extended=true %}
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if site.data.publications.journal and site.data.publications.journal != empty %}
+      <section class="publication-group" aria-labelledby="journal-heading">
+        <h2 id="journal-heading">Journal Articles</h2>
+        {% for paper in site.data.publications.journal %}
+          {% include publication.html paper=paper extended=true %}
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    {% if site.data.publications.preprints and site.data.publications.preprints != empty %}
+      <section class="publication-group" aria-labelledby="preprints-heading">
+        <h2 id="preprints-heading">Preprints</h2>
+        {% for paper in site.data.publications.preprints %}
+          {% include publication.html paper=paper extended=true %}
+        {% endfor %}
+      </section>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,31 @@
+{% assign news_items = site.data.news %}
+{% assign news_papers = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
+{% capture news_paper_references %}
+
+{% for news_paper in news_papers %}{% if news_paper.url %}
+[paper:{{ news_paper.id }}]: <{{ news_paper.url | relative_url }}>
+{% endif %}{% endfor %}
+{% endcapture %}
+{% if include.variant == "compact" %}
+  {% assign news_limit = 3 %}
+  <section class="page-section home-news" aria-labelledby="news-heading">
+    {% include section-heading.html title="Recent News" id="news" %}
+{% else %}
+  {% assign news_limit = news_items.size %}
+  <section class="page-section page-section--first" aria-labelledby="news-heading">
+    {% include section-heading.html level=1 title="News" %}
+{% endif %}
+    <ol class="news-list">
+      {% for item in news_items limit:news_limit %}
+        {% assign news_text = item.text %}
+        {% if include.variant == "compact" %}{% assign news_text = item.home_text | default: item.text %}{% endif %}
+        <li class="news-item">
+          <time class="news-item__date">{{ item.date }}</time>
+          <div class="news-item__body">{{ news_text | append: news_paper_references | markdownify }}</div>
+        </li>
+      {% endfor %}
+    </ol>
+    {% if include.variant == "compact" %}
+      <p class="section-action"><a href="{{ '/news/' | relative_url }}">All updates <span aria-hidden="true">→</span></a></p>
+    {% endif %}
+  </section>
