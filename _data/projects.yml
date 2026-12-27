@@ -1,16 +1,5 @@
 # Research code entries reuse the Code link, paper URL and venue label from
 # _data/publications.yml, so they only need a paper_id.
-- title: Research Code
-  kind: code
-  items:
-    - name: "e-LC: Improved E-Value Thresholds under Lipschitz Constraints"
-      anchor: e-lc
-      category: statistics
-      paper_id: e-value-thresholds
-      description: >-
-        Compare Lipschitz-calibrated e-values with e-BH, monotone e-BH and e-process
-        baselines in sequential monitoring, multiple testing and S&P 500 experiments.
-
 - title: Selected Projects
   kind: tools
   items:
@@ -39,3 +28,14 @@
         Implemented an efficient Soft Actor-Critic training pipeline for IsaacLab with
         optional Prioritized Experience Replay (PER), improving off-policy sample
         efficiency and training stability through replay and training optimizations.
+
+- title: Research Code
+  kind: code
+  items:
+    - name: "e-LC: Improved E-Value Thresholds under Lipschitz Constraints"
+      anchor: e-lc
+      category: statistics
+      paper_id: e-value-thresholds
+      description: >-
+        Compare Lipschitz-calibrated e-values with e-BH, monotone e-BH and e-process
+        baselines in sequential monitoring, multiple testing and S&P 500 experiments.
