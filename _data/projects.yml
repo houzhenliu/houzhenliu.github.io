@@ -1,21 +1,41 @@
-- mark: "Cards"
-  title: "Whose USTC Card Battle Game"
-  category: "C++ · Game Systems"
-  summary: "Implemented the account system and card evolution algorithms in C++, a turn-based battle system with skill effects, and a matchmaking system supporting multiple users."
-  links: []
+# Research code entries reuse the Code link, paper URL and venue label from
+# _data/publications.yml, so they only need a paper_id.
+- title: Research Code
+  kind: code
+  items:
+    - name: "e-LC: Improved E-Value Thresholds under Lipschitz Constraints"
+      anchor: e-lc
+      category: statistics
+      paper_id: e-value-thresholds
+      description: >-
+        Compare Lipschitz-calibrated e-values with e-BH, monotone e-BH and e-process
+        baselines in sequential monitoring, multiple testing and S&P 500 experiments.
 
-- mark: "AI"
-  title: "MoYunXinZhi"
-  category: "iFLYTEK Spark Challenge Cup"
-  summary: "Built an AI-driven intelligent news article generation system using the Spark workflow API, developed with Next.js, TypeScript, and Material-UI, supporting text, image, and speech-record inputs."
-  links:
-    - label: "Code"
-      url: "https://github.com/houzhenliu/MoYunXinZhi"
+- title: Selected Projects
+  kind: tools
+  items:
+    - name: "Whose USTC Card Battle Game"
+      mark: "Cards"
+      platform: "C++ · Game Systems"
+      description: >-
+        Implemented the account system and card evolution algorithms in C++, a
+        turn-based battle system with skill effects, and a matchmaking system
+        supporting multiple users.
 
-- mark: "RL"
-  title: "SAC-PER Reinforcement Learning"
-  category: "Reinforcement Learning · IsaacLab"
-  summary: "Implemented an efficient Soft Actor-Critic training pipeline for IsaacLab with optional Prioritized Experience Replay (PER), improving off-policy sample efficiency and training stability through replay and training optimizations."
-  links:
-    - label: "Code"
-      url: "https://github.com/houzhenliu/sac_isaaclab"
+    - name: "MoYunXinZhi"
+      mark: "AI"
+      platform: "iFLYTEK Spark Challenge Cup"
+      repository: "https://github.com/houzhenliu/MoYunXinZhi"
+      description: >-
+        Built an AI-driven intelligent news article generation system using the Spark
+        workflow API, developed with Next.js, TypeScript, and Material-UI, supporting
+        text, image, and speech-record inputs.
+
+    - name: "SAC-PER Reinforcement Learning"
+      mark: "RL"
+      platform: "Reinforcement Learning · IsaacLab"
+      repository: "https://github.com/houzhenliu/sac_isaaclab"
+      description: >-
+        Implemented an efficient Soft Actor-Critic training pipeline for IsaacLab with
+        optional Prioritized Experience Replay (PER), improving off-policy sample
+        efficiency and training stability through replay and training optimizations.

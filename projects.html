@@ -3,31 +3,59 @@ layout: default
 title: "Projects"
 nav: "Projects"
 permalink: /projects/
-description: "Selected projects by Houzhen Liu."
+description: "Research code and selected projects by Houzhen Liu."
 ---
 
-<section class="page-section page-section--first">
+<section class="page-section page-section--first" aria-labelledby="projects-heading">
   {% include section-heading.html level=1 title="Projects" %}
 
-  <div class="projects--tools">
-    {% for project in site.data.projects %}
-      <article class="project">
-        <span class="project__icon project__icon--label" aria-hidden="true">{{ project.mark }}</span>
-        <div class="project__heading">
-          <h3>{{ project.title }}</h3>
-          <span>{{ project.category }}</span>
-        </div>
-        <p class="project__summary">{{ project.summary }}</p>
-        {% if project.links and project.links != empty %}
-          <div class="project__links">
-            {% for link in project.links %}
-              <a class="tag" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
-            {% endfor %}
-          </div>
-        {% endif %}
-      </article>
-    {% endfor %}
-  </div>
+  {% assign papers = site.data.publications.conference | concat: site.data.publications.journal | concat: site.data.publications.preprints %}
+  {% for group in site.data.projects %}
+    <section class="page-section" aria-labelledby="{{ group.title | slugify }}-heading">
+      {% include section-heading.html level=2 title=group.title %}
+      <div class="projects projects--{{ group.kind }}">
+        {% for project in group.items %}
+          {% assign repository = project.repository %}
+          {% assign meta = project.platform %}
+          {% assign paper = nil %}
+          {% if project.paper_id %}
+            {% assign paper = papers | where: "id", project.paper_id | first %}
+            {% assign code = paper.links | where: "label", "Code" | first %}
+            {% assign venue = paper.links | where: "paper", true | first %}
+            {% assign repository = code.url %}
+            {% assign meta = venue.label %}
+          {% endif %}
+          <article class="project" id="{{ project.anchor | default: project.name | slugify }}">
+            {% include project-icon.html project=project %}
+            <header class="project__heading">
+              <h3>{{ project.name | escape }}</h3>
+              <span>{{ meta | escape }}</span>
+            </header>
+            <p class="project__summary">{{ project.description | escape }}</p>
+            {% if repository or project.paper_id %}
+              <div class="project__links">
+                {% if repository %}
+                  <a class="tag" href="{{ repository | escape }}" title="{{ repository | remove: 'https://github.com/' | escape }}" aria-label="GitHub repository for {{ project.name | escape }}" target="_blank" rel="noopener noreferrer">
+                    {% include icon.html name="github" %}GitHub
+                  </a>
+                {% endif %}
+                {% if project.paper_id %}
+                  <a class="tag" href="{{ paper.url | escape }}" aria-label="Paper for {% unless paper.title contains project.name %}{{ project.name | escape }} — {% endunless %}{{ paper.title | escape }}" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/>
+                    </svg>
+                    Paper
+                  </a>
+                {% elsif project.setup %}
+                  <a class="tag" href="{{ repository | escape }}#{{ project.setup | escape }}" aria-label="{{ project.guide | escape }} for {{ project.name | escape }}" target="_blank" rel="noopener noreferrer">{{ project.guide | escape }}</a>
+                {% endif %}
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
 
   <p class="section-action"><a href="{{ '/cv/' | relative_url }}">More details in my CV <span aria-hidden="true">→</span></a></p>
 </section>
